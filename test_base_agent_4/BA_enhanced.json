@@ -1,0 +1,87 @@
+{
+  "workflow_metadata": {
+    "workflow_id": "workflow_20241129_002",
+    "domain": "Research",
+    "selected_architecture": "Pipeline/Sequential",
+    "total_agents": 2,
+    "enhanced": true,
+    "enhanced_timestamp": "2025-11-29T16:03:50.764920",
+    "mapping_stats": {
+      "total_tools": 3,
+      "mapped": 0,
+      "unmapped": 3
+    }
+  },
+  "agents": [
+    {
+      "agent_id": "agent_1",
+      "agent_name": "**ResearchAgent**",
+      "position": 1,
+      "identity": {
+        "role": "AI News Aggregator",
+        "description": "Identifies and gathers recent news articles on AI startups"
+      },
+      "tools": [
+        {
+          "name": "search_web",
+          "purpose": "Find latest AI startup news",
+          "original_name": "search_web",
+          "mapping_status": "unmapped",
+          "mapping_confidence": "none",
+          "warning": "No MCP equivalent found - using original name"
+        },
+        {
+          "name": "extract_main_points",
+          "purpose": "Extract key information from articles",
+          "original_name": "extract_main_points",
+          "mapping_status": "unmapped",
+          "mapping_confidence": "none",
+          "warning": "No MCP equivalent found - using original name"
+        }
+      ],
+      "interface": {
+        "dependencies": [],
+        "outputs_to": [
+          "agent_2"
+        ],
+        "error_strategy": "retry"
+      }
+    },
+    {
+      "agent_id": "agent_2",
+      "agent_name": "**NotifierAgent**",
+      "position": 2,
+      "identity": {
+        "role": "Email Sender",
+        "description": "Compiles and sends a summarized update of AI startup news via email"
+      },
+      "tools": [
+        {
+          "name": "send_email",
+          "purpose": "Send summary to user",
+          "original_name": "send_email",
+          "mapping_status": "unmapped",
+          "mapping_confidence": "none",
+          "warning": "No MCP equivalent found - using original name"
+        }
+      ],
+      "interface": {
+        "dependencies": [
+          "agent_1"
+        ],
+        "outputs_to": [],
+        "error_strategy": "retry"
+      }
+    }
+  ],
+  "orchestration": {
+    "pattern": "Pipeline/Sequential",
+    "connections": [
+      {
+        "from": "agent_1",
+        "to": "agent_2",
+        "type": "sequential"
+      }
+    ]
+  }
+}
